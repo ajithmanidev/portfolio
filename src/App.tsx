@@ -1,0 +1,47 @@
+import { Hero } from "./sections/Hero";
+import { About } from "./sections/About";
+import { Skills } from "./sections/Skills";
+import { Experience } from "./sections/Experience";
+import { Projects } from "./sections/Projects";
+import { Contact } from "./sections/Contact";
+
+import { SmoothScroll } from "./components/ui/SmoothScroll";
+import { CustomCursor } from "./components/ui/CustomCursor";
+
+import { Navbar } from "./components/layout/Navbar";
+import { Helmet, HelmetProvider } from "react-helmet-async";
+
+import { CommandPalette } from "./components/ui/CommandPalette";
+
+function App() {
+  return (
+    <HelmetProvider>
+      <div className="bg-black min-h-screen text-white cursor-none selection:bg-primary/30">
+        <Helmet>
+          <title>Ajith Mani | Senior Software Engineer</title>
+          <meta name="description" content="Portfolio of Ajith Mani, a Senior Software Engineer specializing in mobile and web application development." />
+          <meta property="og:title" content="Ajith Mani | Senior Software Engineer" />
+          <meta property="og:description" content="Building scalable mobile and web applications." />
+          <meta property="og:image" content="/profile_alt.jpg" />
+        </Helmet>
+
+        <Navbar />
+        <CommandPalette />
+        <CustomCursor />
+
+        <SmoothScroll>
+          <main className="bg-background min-h-screen text-text-primary selection:bg-primary/30">
+            <Hero />
+            <About />
+            <Skills />
+            <Experience />
+            <Projects />
+            <Contact />
+          </main>
+        </SmoothScroll>
+      </div>
+    </HelmetProvider>
+  );
+}
+
+export default App;
